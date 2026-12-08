@@ -1,7 +1,9 @@
 
-# Build files
+# Microchip Studio build files
 Debug/
 Release/
+
+# Compiled files
 *.o
 *.elf
 *.hex
@@ -12,3 +14,4 @@ Release/
 .vs/
 *.user
 *.suo
+
