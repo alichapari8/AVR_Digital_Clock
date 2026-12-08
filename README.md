@@ -1,2 +1,2 @@
-# AVR-Projects
-this is my repo for AVR Projects
+# AVR-Digital-Clock
+this is my repo for AVR Digital Clock
