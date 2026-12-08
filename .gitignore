@@ -1,0 +1,14 @@
+
+# Build files
+Debug/
+Release/
+*.o
+*.elf
+*.hex
+*.eep
+*.map
+
+# IDE temporary files
+.vs/
+*.user
+*.suo
