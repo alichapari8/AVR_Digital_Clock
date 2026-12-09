@@ -143,6 +143,12 @@
     <Compile Include="clock.h">
       <SubType>compile</SubType>
     </Compile>
+    <Compile Include="eeprom_storage.c">
+      <SubType>compile</SubType>
+    </Compile>
+    <Compile Include="eeprom_storage.h">
+      <SubType>compile</SubType>
+    </Compile>
     <Compile Include="keypad.c">
       <SubType>compile</SubType>
     </Compile>

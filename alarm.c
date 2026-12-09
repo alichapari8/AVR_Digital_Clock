@@ -3,24 +3,42 @@
 #include <stdint.h>
 
 #include "alarm.h"
+#include "eeprom_storage.h"
 
-static uint8_t alarm_hour = 7;
-static uint8_t alarm_minute = 30;
+// Default alarm settings
+#define DEFAULT_ALARM_HOUR       7
+#define DEFAULT_ALARM_MINUTE     30
+#define DEFAULT_ALARM_ENABLED    0
 
-static uint8_t alarm_enabled = 0;
+static uint8_t alarm_hour = DEFAULT_ALARM_HOUR;
+static uint8_t alarm_minute = DEFAULT_ALARM_MINUTE;
+
+static uint8_t alarm_enabled = DEFAULT_ALARM_ENABLED;
 static uint8_t alarm_ringing = 0;
 
 static uint8_t triggered_this_occurrence = 0;
 
 void Alarm_Init()
 {
-	 alarm_hour = 7;
-	 alarm_minute = 30;
-
-	 alarm_enabled = 0;
+	
 	 alarm_ringing = 0;
 
 	 triggered_this_occurrence = 0;
+	 
+	 if(Storage_LoadAlarm(&alarm_hour , &alarm_minute , &alarm_enabled))
+	 {
+		 
+	 }
+	 
+	 else{
+		  // EEPROM data is invalid
+		  alarm_hour = DEFAULT_ALARM_HOUR;
+		  alarm_minute = DEFAULT_ALARM_MINUTE;
+		  alarm_enabled = DEFAULT_ALARM_ENABLED;
+		  
+		  //save default
+		  Storage_SaveAlarm(alarm_hour , alarm_minute , alarm_enabled);
+	 }
 }
 
 void Alarm_SetTime(uint8_t hour , uint8_t minute)
@@ -32,6 +50,9 @@ void Alarm_SetTime(uint8_t hour , uint8_t minute)
 		 
 		   triggered_this_occurrence = 0;
 		   alarm_ringing = 0;
+		   
+		   //save new settings
+		   Storage_SaveAlarm(alarm_hour , alarm_minute , alarm_enabled);
 	}
 }
 
@@ -46,6 +67,7 @@ void Alarm_SetEnabled(uint8_t enable)
 	}
 	
 	triggered_this_occurrence = 0;
+	Storage_SaveAlarm(alarm_hour , alarm_minute , alarm_enabled);
 }
 
 uint8_t Alarm_IsEnabled()
